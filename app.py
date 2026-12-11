@@ -10,14 +10,16 @@ from fastapi.staticfiles import StaticFiles
 load_dotenv()
 app = FastAPI(title="Bitcoin Futures Lab", version="0.1.0")
 BASE = Path(__file__).parent
-app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
+STATIC_DIR = BASE / "static"
+if STATIC_DIR.is_dir():
+    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 BINANCE = "https://fapi.binance.com"
 COINGLASS = "https://open-api-v4.coinglass.com"
 
 @app.get("/")
 def home():
-    return FileResponse(BASE / "static" / "index.html")
+    return FileResponse(BASE / "index.html")
 
 @app.get("/api/health")
 def health():
